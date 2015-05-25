@@ -30,7 +30,7 @@ If you run `coverage run -m pytest test_s.py::test_add` you'll get:
     8>       assert add(1, 2) == 3
 
 Now you can change the unexecuted line `!     return a - b`
-to `nuclear_bomb.explode()` and it still won't affect running test_s.py::test_add at all. 
+to `nuclear_bomb.explode()` and it still won't affect running test_s.py::test_add. 
 
 ### Implementation details
 
