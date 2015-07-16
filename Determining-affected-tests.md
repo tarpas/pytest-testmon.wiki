@@ -9,6 +9,7 @@ There is no heuristics involved. **testmon** works with these pretty solid assum
 
 E.g. having test_s.py:
 
+```python
     1    def add(a, b):
     2        return a + b
     3    
@@ -17,9 +18,11 @@ E.g. having test_s.py:
     6
     7    def test_add(a, b):
     8        assert add(1, 2) == 3
+```
 
 If you run `coverage run -m pytest test_s.py::test_add` you'll get: 
 
+```python
     1>   def add(a, b):
     2>       return a + b
     3     
@@ -28,6 +31,7 @@ If you run `coverage run -m pytest test_s.py::test_add` you'll get:
     6    
     7>   def test_add():
     8>       assert add(1, 2) == 3
+```
 
 Now you can change the unexecuted line `!     return a - b`
 to `nuclear_bomb.explode()` and it still won't affect running test_s.py::test_add. 
@@ -40,25 +44,32 @@ The above code is transformed into 4 blocks:
 
 Block1: 1-8 (start-end)
 
+```python
     def add(a, b):
         transformed_into_block
     def subtract(a, b):
         transformed_into_block
-    det test_add(a, b):
+    def test_add(a, b):
         transformed_into_block
+```
 
 Block2: 2-2
 
+```python
     return a + b
+```
 
 Block3: 5-5
 
+```python
     return a - b
+```
 
 Block4: 8-8
 
+```python
     assert add(1, 2) == 3
-
+```
 
 After running the test with coverage analysis and parsing the source code, **testmon** determines which blocks does test_s.py::test_add depend on. In our example it's Block 1,2 and 4. (and not Block 3). **testmon** doesn't store the whole code of the block but just a checksum of it. Block 3 can be changed to anything. As long as the Block 1,2 and 4 stay the same, the execution path for test_s.py::test_add and it's outcome will stay the same.
 
